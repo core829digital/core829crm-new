@@ -5,6 +5,8 @@ import ConvexWrapper from "@/components/ConvexWrapper";
 import AppShell from "@/components/AppShell";
 
 export const metadata: Metadata = {
+  // CRM interno: mai nei motori di ricerca.
+  robots: { index: false, follow: false, nocache: true },
   title: "Core829 CRM",
   description: "Sales Tracker CRM for setters and closers",
   appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "Core829 CRM" },

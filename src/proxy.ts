@@ -28,6 +28,8 @@ export function proxy(request: NextRequest) {
 
   const response = NextResponse.next({ request: { headers: requestHeaders } });
   response.headers.set("Content-Security-Policy", csp);
+  // CRM interno: nessuna pagina nei motori di ricerca.
+  response.headers.set("X-Robots-Tag", "noindex, nofollow");
   return response;
 }
 

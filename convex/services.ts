@@ -1,5 +1,6 @@
 import { v } from "convex/values";
 import { mutation, query } from "./_generated/server";
+import { internal } from "./_generated/api";
 import { notify } from "./notify";
 import { requireUser } from "./lib/authz";
 
@@ -60,6 +61,7 @@ export const updateStatus = mutation({
         const lead = await ctx.db.get(client.leadId);
         if (lead && lead.leadStatus !== "Won") {
           await ctx.db.patch(client.leadId, { leadStatus: "Won" });
+          await ctx.scheduler.runAfter(0, internal.integrations.sendWonDeal, { leadId: client.leadId });
         }
       }
       await notify(ctx, {

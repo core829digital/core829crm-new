@@ -76,6 +76,7 @@ export default defineSchema({
     category: v.optional(v.string()),
     niche: v.optional(v.string()),
   }).index("by_status", ["leadStatus"])
+    .index("by_email", ["email"])
     .index("by_setter", ["setterName"])
     .index("by_closer", ["closerName"])
     .index("by_created", ["dateCreated"]),
@@ -165,6 +166,13 @@ export default defineSchema({
     timestamp: v.string(),
   }).index("by_userId", ["userId"])
     .index("by_timestamp", ["timestamp"]),
+
+  /** Messaggi già elaborati dalle integrazioni firmate (siti → CRM): ogni webhook-id una sola volta. */
+  integrationEvents: defineTable({
+    eventId: v.string(),
+    type: v.string(),
+    receivedAt: v.number(),
+  }).index("by_eventId", ["eventId"]),
 
   notifications: defineTable({
     userId: v.optional(v.string()),

@@ -1,5 +1,6 @@
 import { v } from "convex/values";
 import { mutation, query } from "./_generated/server";
+import { internal } from "./_generated/api";
 import { lossReasons } from "./schema";
 import { notify } from "./notify";
 import { requireAdmin, requireUser } from "./lib/authz";
@@ -160,6 +161,8 @@ export const update = mutation({
     }
 
     if (updates.leadStatus === "Won" && existing.leadStatus !== "Won") {
+      // La trattativa vinta passa da sola al portale (cliente «In avvio» + avviso con il link al contratto).
+      await ctx.scheduler.runAfter(0, internal.integrations.sendWonDeal, { leadId: id });
       const existingClient = await ctx.db
         .query("clients")
         .withIndex("by_leadId", (q) => q.eq("leadId", id))
